@@ -518,6 +518,11 @@
   function renderPlate() {
     const theme = TEMPLATES[state.templateId] || TEMPLATES['classic-ivory'];
 
+    // 親要素のCSS letter-spacing 継承が Canvas 描画に影響しないよう明示リセット
+    if ('letterSpacing' in ctx) {
+      ctx.letterSpacing = '0px';
+    }
+
     // 背景塗りつぶし
     ctx.fillStyle = theme.background;
     ctx.fillRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT);

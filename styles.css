@@ -521,6 +521,7 @@ body {
   height: 100%;
   display: block;
   touch-action: pan-y;
+  letter-spacing: normal;
 }
 
 #plateCanvas.is-touch-drag-enabled {
