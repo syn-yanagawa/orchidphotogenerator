@@ -20,8 +20,8 @@
   --shadow-plate: 0 18px 44px rgba(20, 16, 12, 0.14);
   --radius-md: 0px;
   --radius-sm: 0px;
-  --font-ui: "Helvetica Neue", Helvetica, Arial, "Yu Gothic", "YuGothic", "Hiragino Kaku Gothic ProN", sans-serif;
-  --font-serif: "Times New Roman", Times, Georgia, serif;
+  --font-ui: "Helvetica Neue", Helvetica, "Arimo", Arial, "Yu Gothic", "YuGothic", "Hiragino Kaku Gothic ProN", sans-serif;
+  --font-serif: "Times New Roman", "Tinos", Times, Georgia, serif;
 }
 
 *,
@@ -478,7 +478,7 @@ body {
 }
 
 .is-sans {
-  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-family: "Helvetica Neue", Helvetica, "Arimo", Arial, sans-serif;
   letter-spacing: 0.065em;
 }
 

@@ -13,9 +13,9 @@
   const CANVAS_WIDTH = 1600;
   const CANVAS_HEIGHT = 2000;
 
-  /** フォントファミリー定義 */
-  const FONT_SERIF = '"Times New Roman", Times, serif';
-  const FONT_SANS = '"Helvetica Neue", Helvetica, Arial, sans-serif';
+  /** フォントファミリー定義（Android等の非搭載環境向けにメトリクス互換フォントをフォールバック指定） */
+  const FONT_SERIF = '"Times New Roman", "Tinos", Times, serif';
+  const FONT_SANS = '"Helvetica Neue", Helvetica, "Arimo", Arial, sans-serif';
 
   /** 写真フレームの配置定義（下部テキストのゆとりを確保した4:5バランス） */
   const PHOTO_FRAME = {
@@ -1053,6 +1053,23 @@
     img.src = sampleSrc;
   }
 
+  /**
+   * Android等のシステムフォント非搭載環境向けに、Canvasで使用するWebフォントを事前読み込みして再描画する
+   */
+  function preloadCanvasWebFonts() {
+    if (!document.fonts || typeof document.fonts.load !== 'function') return;
+    Promise.allSettled([
+      document.fonts.load('400 32px "Tinos"'),
+      document.fonts.load('700 32px "Tinos"'),
+      document.fonts.load('700 italic 74px "Tinos"'),
+      document.fonts.load('400 32px "Arimo"'),
+      document.fonts.load('700 32px "Arimo"'),
+      document.fonts.load('700 italic 74px "Arimo"')
+    ]).then(() => {
+      renderPlate();
+    });
+  }
+
   /** 初期化処理 */
   function init() {
     elements.dateInput.value = formatTodayEnglish();
@@ -1060,6 +1077,7 @@
     bindEvents();
     loadBrandLogo();
     loadSampleImage();
+    preloadCanvasWebFonts();
     renderPlate();
   }
 
