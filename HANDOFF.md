@@ -92,7 +92,7 @@
    - `.workspace` の `letter-spacing` が `<canvas>` に継承されて出力画像の字間が広がるのを防ぐため、`#plateCanvas` に `letter-spacing: normal` を指定し、`renderPlate()` でも `ctx.letterSpacing = '0px'` を明示リセットしています。
 3. **Helvetica のサイズ補正・Android 向け互換フォント**:
    - Helvetica は Times New Roman より x-height・横幅が大きいため、`TEMPLATES` の `fontScale: 0.92` で視覚的なボリューム感を揃えています。
-   - Android には Times New Roman / Helvetica が標準搭載されていないため、Google Fonts の完全メトリクス互換フォント `Tinos` / `Arimo` をフォールバックとして読み込み、`app.js` の `preloadCanvasWebFonts()` で Canvas 用ウェイト読み込み後に自動再描画しています。
+   - Android には Times New Roman / Helvetica が標準搭載されておらず OS 側で Noto Serif / Roboto に別名解決されてしまうため、Android 判定（`html.is-android` / `IS_ANDROID`）時のみ Google Fonts の完全メトリクス互換フォント `Tinos` / `Arimo` を先頭に指定し、`app.js` の `preloadCanvasWebFonts()` で Canvas 用ウェイト読み込み後に自動再描画しています。
 4. **コード規約**:
    - コード内のコメント・JSDoc はすべて**日本語**で記述する。
    - 変数名・関数名は分かりやすい**英語**で命名する（ローマ字禁止）。

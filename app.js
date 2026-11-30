@@ -13,9 +13,16 @@
   const CANVAS_WIDTH = 1600;
   const CANVAS_HEIGHT = 2000;
 
-  /** フォントファミリー定義（Android等の非搭載環境向けにメトリクス互換フォントをフォールバック指定） */
-  const FONT_SERIF = '"Times New Roman", "Tinos", Times, serif';
-  const FONT_SANS = '"Helvetica Neue", Helvetica, "Arimo", Arial, sans-serif';
+  /** Android 判定（OS 側の Times New Roman / Helvetica エイリアスを回避するため） */
+  const IS_ANDROID = /Android/i.test(navigator.userAgent);
+
+  /** フォントファミリー定義（Android は互換 Web フォントを先頭に指定して確実に適用） */
+  const FONT_SERIF = IS_ANDROID
+    ? '"Tinos", serif'
+    : '"Times New Roman", "Tinos", Times, serif';
+  const FONT_SANS = IS_ANDROID
+    ? '"Arimo", sans-serif'
+    : '"Helvetica Neue", Helvetica, "Arimo", Arial, sans-serif';
 
   /** 写真フレームの配置定義（下部テキストのゆとりを確保した4:5バランス） */
   const PHOTO_FRAME = {
