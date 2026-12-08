@@ -18,8 +18,8 @@
 
   /** フォントファミリー定義（Android は互換 Web フォントを先頭に指定して確実に適用） */
   const FONT_SERIF = IS_ANDROID
-    ? '"Tinos", serif'
-    : '"Times New Roman", "Tinos", Times, serif';
+    ? '"Cormorant Garamond", serif'
+    : '"Times New Roman", "Cormorant Garamond", Times, serif';
   const FONT_SANS = IS_ANDROID
     ? '"Arimo", sans-serif'
     : '"Helvetica Neue", Helvetica, "Arimo", Arial, sans-serif';
@@ -1066,9 +1066,10 @@
   function preloadCanvasWebFonts() {
     if (!document.fonts || typeof document.fonts.load !== 'function') return;
     Promise.allSettled([
-      document.fonts.load('400 32px "Tinos"'),
-      document.fonts.load('700 32px "Tinos"'),
-      document.fonts.load('700 italic 74px "Tinos"'),
+      document.fonts.load('400 32px "Cormorant Garamond"'),
+      document.fonts.load('700 32px "Cormorant Garamond"'),
+      document.fonts.load('400 italic 48px "Cormorant Garamond"'),
+      document.fonts.load('700 italic 74px "Cormorant Garamond"'),
       document.fonts.load('400 32px "Arimo"'),
       document.fonts.load('700 32px "Arimo"'),
       document.fonts.load('700 italic 74px "Arimo"')

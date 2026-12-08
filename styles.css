@@ -21,13 +21,13 @@
   --radius-md: 0px;
   --radius-sm: 0px;
   --font-ui: "Helvetica Neue", Helvetica, "Arimo", Arial, "Yu Gothic", "YuGothic", "Hiragino Kaku Gothic ProN", sans-serif;
-  --font-serif: "Times New Roman", "Tinos", Times, Georgia, serif;
+  --font-serif: "Times New Roman", "Cormorant Garamond", Times, Georgia, serif;
 }
 
 /* Android は Times New Roman / Helvetica を OS 側で Noto Serif / Roboto に別名解決するため、互換 Web フォントを先頭に指定 */
 html.is-android {
   --font-ui: "Arimo", "Yu Gothic", "YuGothic", "Hiragino Kaku Gothic ProN", sans-serif;
-  --font-serif: "Tinos", Georgia, serif;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
 }
 
 html.is-android .is-sans {
