@@ -13,16 +13,9 @@
   const CANVAS_WIDTH = 1600;
   const CANVAS_HEIGHT = 2000;
 
-  /** Android 判定（OS 側の Times New Roman / Helvetica エイリアスを回避するため） */
-  const IS_ANDROID = /Android/i.test(navigator.userAgent);
-
-  /** フォントファミリー定義（Android は互換 Web フォントを先頭に指定して確実に適用） */
-  const FONT_SERIF = IS_ANDROID
-    ? '"Cormorant Garamond", serif'
-    : '"Times New Roman", "Cormorant Garamond", Times, serif';
-  const FONT_SANS = IS_ANDROID
-    ? '"Arimo", sans-serif'
-    : '"Helvetica Neue", Helvetica, "Arimo", Arial, sans-serif';
+  /** フォントファミリー定義 */
+  const FONT_SERIF = '"Times New Roman", Times, serif';
+  const FONT_SANS = '"Helvetica Neue", Helvetica, Arial, sans-serif';
 
   /** 写真フレームの配置定義（下部テキストのゆとりを確保した4:5バランス） */
   const PHOTO_FRAME = {
@@ -1060,24 +1053,6 @@
     img.src = sampleSrc;
   }
 
-  /**
-   * Android等のシステムフォント非搭載環境向けに、Canvasで使用するWebフォントを事前読み込みして再描画する
-   */
-  function preloadCanvasWebFonts() {
-    if (!document.fonts || typeof document.fonts.load !== 'function') return;
-    Promise.allSettled([
-      document.fonts.load('400 32px "Cormorant Garamond"'),
-      document.fonts.load('700 32px "Cormorant Garamond"'),
-      document.fonts.load('400 italic 48px "Cormorant Garamond"'),
-      document.fonts.load('700 italic 74px "Cormorant Garamond"'),
-      document.fonts.load('400 32px "Arimo"'),
-      document.fonts.load('700 32px "Arimo"'),
-      document.fonts.load('700 italic 74px "Arimo"')
-    ]).then(() => {
-      renderPlate();
-    });
-  }
-
   /** 初期化処理 */
   function init() {
     elements.dateInput.value = formatTodayEnglish();
@@ -1085,7 +1060,6 @@
     bindEvents();
     loadBrandLogo();
     loadSampleImage();
-    preloadCanvasWebFonts();
     renderPlate();
   }
 

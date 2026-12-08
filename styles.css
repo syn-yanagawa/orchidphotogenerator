@@ -20,18 +20,8 @@
   --shadow-plate: 0 18px 44px rgba(20, 16, 12, 0.14);
   --radius-md: 0px;
   --radius-sm: 0px;
-  --font-ui: "Helvetica Neue", Helvetica, "Arimo", Arial, "Yu Gothic", "YuGothic", "Hiragino Kaku Gothic ProN", sans-serif;
-  --font-serif: "Times New Roman", "Cormorant Garamond", Times, Georgia, serif;
-}
-
-/* Android は Times New Roman / Helvetica を OS 側で Noto Serif / Roboto に別名解決するため、互換 Web フォントを先頭に指定 */
-html.is-android {
-  --font-ui: "Arimo", "Yu Gothic", "YuGothic", "Hiragino Kaku Gothic ProN", sans-serif;
-  --font-serif: "Cormorant Garamond", Georgia, serif;
-}
-
-html.is-android .is-sans {
-  font-family: "Arimo", sans-serif;
+  --font-ui: "Helvetica Neue", Helvetica, Arial, "Yu Gothic", "YuGothic", "Hiragino Kaku Gothic ProN", sans-serif;
+  --font-serif: "Times New Roman", Times, Georgia, serif;
 }
 
 *,
@@ -488,7 +478,7 @@ body {
 }
 
 .is-sans {
-  font-family: "Helvetica Neue", Helvetica, "Arimo", Arial, sans-serif;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
   letter-spacing: 0.065em;
 }
 

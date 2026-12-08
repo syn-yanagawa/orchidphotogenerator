@@ -90,9 +90,9 @@
 2. **ブラウザ間の字間互換性・CSS継承対策**:
    - 左上縦帯のテキスト描画には `app.js` 内の自前ヘルパー `measureSpacedText()` / `drawSpacedText()` を使用しています（Safari / Chrome / iPadOS 間で `ctx.letterSpacing` の差異が出ないようにするため）。
    - `.workspace` の `letter-spacing` が `<canvas>` に継承されて出力画像の字間が広がるのを防ぐため、`#plateCanvas` に `letter-spacing: normal` を指定し、`renderPlate()` でも `ctx.letterSpacing = '0px'` を明示リセットしています。
-3. **Helvetica のサイズ補正・Android 向け互換フォント**:
+3. **Helvetica のサイズ補正**:
    - Helvetica は Times New Roman より x-height・横幅が大きいため、`TEMPLATES` の `fontScale: 0.92` で視覚的なボリューム感を揃えています。
-   - Android には Times New Roman / Helvetica が標準搭載されておらず OS 側で Noto Serif / Roboto に別名解決されてしまうため、Android 判定（`html.is-android` / `IS_ANDROID`）時のみ Google Fonts の `Cormorant Garamond`（セリフ） / `Arimo`（サンセリフ）を先頭に指定し、`app.js` の `preloadCanvasWebFonts()` で Canvas 用ウェイト読み込み後に自動再描画しています。
+   - 外部 Web フォントは使用せず、システム標準フォントのみで描画する構成としています。
 4. **コード規約**:
    - コード内のコメント・JSDoc はすべて**日本語**で記述する。
    - 変数名・関数名は分かりやすい**英語**で命名する（ローマ字禁止）。
